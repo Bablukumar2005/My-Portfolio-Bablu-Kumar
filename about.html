@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bablu Kumar - About me">
+    <title>About | Bablu Kumar Portfolio</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#0b0f19',
+                        darkCard: 'rgba(17, 25, 40, 0.75)',
+                        neonBlue: '#38bdf8',
+                        neonPurple: '#c084fc',
+                        glassBorder: 'rgba(255, 255, 255, 0.125)'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body
+    class="bg-darkBg text-slate-300 font-sans overflow-x-hidden selection:bg-neonPurple selection:text-white antialiased">
+    <!-- Custom Animated Cursor -->
+    <div class="cursor-dot hidden lg:block" id="cursor-dot"></div>
+    <div class="cursor-outline hidden lg:block" id="cursor-outline"></div>
+
+    <!-- Animated Particles Canvas -->
+    <canvas id="particles-bg" class="fixed top-0 left-0 w-full h-full -z-10 opacity-60 pointer-events-none"></canvas>
+
+    <!-- Top Navigation Bar -->
+    <nav class="fixed top-0 w-full z-50 transition-all duration-300 backdrop-blur-md border-b border-glassBorder bg-[#0b0f19]/80"
+        id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <a href="index.html"
+                        class="text-3xl font-bold text-white tracking-widest hoverable group page-link">
+                        BK<span
+                            class="text-neonPurple group-hover:text-neonBlue transition-colors duration-300">.</span>
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-6 items-center">
+                    <a href="index.html"
+                        class="nav-item text-slate-300 hover:text-white text-sm font-medium hoverable transition-colors relative group py-2">Home
+                        <span
+                            class="absolute left-0 bottom-0 w-0 h-[2px] bg-neonBlue transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="about.html"
+                        class="nav-item text-slate-300 hover:text-white text-sm font-medium hoverable transition-colors relative group py-2">About
+                        <span
+                            class="absolute left-0 bottom-0 w-0 h-[2px] bg-neonPurple transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="resume.html"
+                        class="nav-item text-slate-300 hover:text-white text-sm font-medium hoverable transition-colors relative group py-2">Resume
+                        <span
+                            class="absolute left-0 bottom-0 w-0 h-[2px] bg-neonBlue transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="services.html"
+                        class="nav-item text-slate-300 hover:text-white text-sm font-medium hoverable transition-colors relative group py-2">Services
+                        <span
+                            class="absolute left-0 bottom-0 w-0 h-[2px] bg-neonPurple transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="projects.html"
+                        class="nav-item text-slate-300 hover:text-white text-sm font-medium hoverable transition-colors relative group py-2">Projects
+                        <span
+                            class="absolute left-0 bottom-0 w-0 h-[2px] bg-neonBlue transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="contact.html"
+                        class="nav-item text-slate-300 hover:text-white text-sm font-medium hoverable transition-colors relative group py-2">Contact
+                        <span
+                            class="absolute left-0 bottom-0 w-0 h-[2px] bg-neonPurple transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn"
+                        class="text-slate-300 hover:text-white p-2 outline-none focus:outline-none hoverable">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-darkCard border-b border-glassBorder backdrop-blur-xl absolute w-full left-0 origin-top shadow-2xl glass-effect">
+            <div class="px-4 pt-4 pb-6 space-y-3">
+                <a href="index.html"
+                    class="mobile-nav-item block px-3 py-2 text-base font-medium text-slate-300 hover:text-neonBlue rounded-md transition-colors hover:bg-white/5">Home</a>
+                <a href="about.html"
+                    class="mobile-nav-item block px-3 py-2 text-base font-medium text-slate-300 hover:text-neonBlue rounded-md transition-colors hover:bg-white/5">About</a>
+                <a href="resume.html"
+                    class="mobile-nav-item block px-3 py-2 text-base font-medium text-slate-300 hover:text-neonBlue rounded-md transition-colors hover:bg-white/5">Resume</a>
+                <a href="services.html"
+                    class="mobile-nav-item block px-3 py-2 text-base font-medium text-slate-300 hover:text-neonBlue rounded-md transition-colors hover:bg-white/5">Services</a>
+                <a href="projects.html"
+                    class="mobile-nav-item block px-3 py-2 text-base font-medium text-slate-300 hover:text-neonBlue rounded-md transition-colors hover:bg-white/5">Projects</a>
+                <a href="contact.html"
+                    class="mobile-nav-item block px-3 py-2 text-base font-medium text-slate-300 hover:text-neonBlue rounded-md transition-colors hover:bg-white/5">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="page-transition pt-32 pb-20">
+        <section class="min-h-[80vh] flex flex-col justify-center relative z-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                <div class="text-center mb-16 reveal-up">
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">About <span
+                            class="text-neonBlue">Me</span></h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-neonBlue to-neonPurple mx-auto rounded-full"></div>
+                </div>
+
+                <div
+                    class="flex flex-col md:flex-row items-center gap-12 bg-darkCard border border-glassBorder p-8 md:p-12 rounded-3xl glass-effect shadow-[0_0_30px_rgba(0,0,0,0.5)] reveal-up">
+                    <div class="w-full md:w-1/2">
+                        <h3 class="text-2xl font-bold text-white mb-4">I'm a passionate <span
+                                class="text-neonPurple">Developer</span> & <span class="text-neonBlue">Data Science</span></h3>
+                        <p class="text-slate-400 mb-6 leading-relaxed text-lg">
+                            I specialize in bridging the gap between raw data and actionable insights while building
+                            robust software solutions. My journey involves deep diving into data structures, building
+                            machine learning models, and crafting beautiful, responsive web applications.
+                        </p>
+                        <p class="text-slate-400 mb-8 leading-relaxed text-lg">
+                            With a strong foundation in Python, Java, and JavaScript, coupled with an eye for modern
+                            UI/UX design, I thrive in environments where creativity meets logical problem-solving.
+                        </p>
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="flex items-center gap-4 hoverable group">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-neonBlue/10 flex items-center justify-center text-neonBlue text-xl border border-neonBlue/30 group-hover:bg-neonBlue group-hover:text-darkBg transition-colors">
+                                    <i class="fas fa-laptop-code"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold group-hover:text-neonBlue transition-colors">Web
+                                        Dev</h4>
+                                    <span class="text-slate-500 text-sm">Responsive UIs</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4 hoverable group">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-neonPurple/10 flex items-center justify-center text-neonPurple text-xl border border-neonPurple/30 group-hover:bg-neonPurple group-hover:text-darkBg transition-colors">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold group-hover:text-neonPurple transition-colors">
+                                        Machine Learning</h4>
+                                    <span class="text-slate-500 text-sm">Predictive Models</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4 hoverable group">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-neonBlue/10 flex items-center justify-center text-neonBlue text-xl border border-neonBlue/30 group-hover:bg-neonBlue group-hover:text-darkBg transition-colors">
+                                    <i class="fas fa-chart-pie"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold group-hover:text-neonBlue transition-colors">
+                                        Data Analysis</h4>
+                                    <span class="text-slate-500 text-sm">Insights & EDA</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4 hoverable group">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-neonPurple/10 flex items-center justify-center text-neonPurple text-xl border border-neonPurple/30 group-hover:bg-neonPurple group-hover:text-darkBg transition-colors">
+                                    <i class="fas fa-database"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold group-hover:text-neonPurple transition-colors">
+                                        Databases</h4>
+                                    <span class="text-slate-500 text-sm">SQL & NoSQL</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 flex justify-center group reveal-right">
+                        <div class="relative w-full max-w-sm">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-r from-neonBlue to-neonPurple rounded-3xl blur-lg opacity-30 group-hover:opacity-60 transition duration-500">
+                            </div>
+                            <div
+                                class="relative bg-darkBg border border-glassBorder p-8 rounded-3xl h-full flex flex-col justify-center gap-6 glass-effect">
+                                <h4 class="text-white text-xl font-bold mb-2">Core Tech Stack</h4>
+
+                                <div class="w-full">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-slate-300 font-medium">Python & ML</span>
+                                        <span class="text-neonBlue font-bold">95%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
+                                        <div
+                                            class="bg-gradient-to-r from-blue-500 to-neonBlue h-full rounded-full w-[95%] shadow-[0_0_10px_#38bdf8] relative">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="w-full mt-2">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-slate-300 font-medium">JavaScript & Web</span>
+                                        <span class="text-neonPurple font-bold">90%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
+                                        <div
+                                            class="bg-gradient-to-r from-purple-500 to-neonPurple h-full rounded-full w-[90%] shadow-[0_0_10px_#c084fc] relative">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="w-full mt-2">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-slate-300 font-medium">Database (SQL)</span>
+                                        <span class="text-blue-400 font-bold">85%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
+                                        <div
+                                            class="bg-gradient-to-r from-slate-500 to-blue-400 h-full rounded-full w-[85%] shadow-[0_0_10px_#60a5fa] relative">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skills & Expertise Section -->
+                <div class="mt-28 mb-10">
+                    <div class="text-center mb-16 reveal-up">
+                        <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">Skills & <span
+                                class="text-neonPurple">Expertise</span></h2>
+                        <div class="w-24 h-1 bg-gradient-to-r from-neonPurple to-neonBlue mx-auto rounded-full"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 reveal-up">
+                        <!-- Programming Languages -->
+                        <div
+                            class="bg-darkCard border border-glassBorder p-8 rounded-3xl glass-effect group hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(56,189,248,0.15)] hover:border-neonBlue transition-all duration-300 flex flex-col hoverable">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div
+                                    class="w-12 h-12 shrink-0 rounded-full bg-neonBlue/10 flex items-center justify-center text-neonBlue text-xl border border-neonBlue/30 group-hover:bg-neonBlue group-hover:text-darkBg transition-colors">
+                                    <i class="fas fa-code"></i>
+                                </div>
+                                <h4 class="text-white text-xl font-bold group-hover:text-neonBlue transition-colors">
+                                    Programming Languages</h4>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <span
+                                    class="px-4 py-2 bg-[#080b13] border border-glassBorder text-slate-300 rounded-full text-sm font-medium group-hover:border-neonBlue/50 group-hover:text-white transition-colors hover:bg-neonBlue/10 hover:shadow-[0_0_10px_rgba(56,189,248,0.3)]">Python</span>
+                                <span
+                                    class="px-4 py-2 bg-[#080b13] border border-glassBorder text-slate-300 rounded-full text-sm font-medium group-hover:border-neonBlue/50 group-hover:text-white transition-colors hover:bg-neonBlue/10 hover:shadow-[0_0_10px_rgba(56,189,248,0.3)]">Java</span>
+                                <span
+                                    class="px-4 py-2 bg-[#080b13] border border-glassBorder text-slate-300 rounded-full text-sm font-medium group-hover:border-neonBlue/50 group-hover:text-white transition-colors hover:bg-neonBlue/10 hover:shadow-[0_0_10px_rgba(56,189,248,0.3)]">C++</span>
+                                <span
+                                    class="px-4 py-2 bg-[#080b13] border border-glassBorder text-slate-300 rounded-full text-sm font-medium group-hover:border-neonBlue/50 group-hover:text-white transition-colors hover:bg-neonBlue/10 hover:shadow-[0_0_10px_rgba(56,189,248,0.3)]">JavaScript</span>
+                            </div>
+                        </div>
+
+                        <!-- AI/ML & Data -->
+                        <div
+                            class="bg-darkCard border border-glassBorder p-8 rounded-3xl glass-effect group hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(192,132,252,0.15)] hover:border-neonPurple transition-all duration-300 flex flex-col hoverable">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div
+                                    class="w-12 h-12 shrink-0 rounded-full bg-neonPurple/10 flex items-center justify-center text-neonPurple text-xl border border-neonPurple/30 group-hover:bg-neonPurple group-hover:text-darkBg transition-colors">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <h4 class="text-white text-xl font-bold group-hover:text-neonPurple transition-colors">
+                                    AI/ML & Data</h4>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <span
+                                    class="px-4 py-2 bg-[#080b13] border border-glassBorder text-slate-300 rounded-full text-sm font-medium group-hover:border-neonPurple/50 group-hover:text-white transition-colors hover:bg-neonPurple/10 hover:shadow-[0_0_10px_rgba(192,132,252,0.3)]">Scikit-Learn</span>
+                                <span
+                                    class="px-4 py-2 bg-[#080b13] border border-glassBorder text-slate-300 rounded-full text-sm font-medium group-hover:border-neonPurple/50 group-hover:text-white transition-colors hover:bg-neonPurple/10 hover:shadow-[0_0_10px_rgba(192,132,252,0.3)]">TensorFlow</span>
+                                <span
+                                    class="px-4 py-2 bg-[#080b13] border border-glassBorder text-slate-300 rounded-full text-sm font-medium group-hover:border-neonPurple/50 group-hover:text-white transition-colors hover:bg-neonPurple/10 hover:shadow-[0_0_10px_rgba(192,132,252,0.3)]">Pandas</span>
+                                <span
+                                    class="px-4 py-2 bg-[#080b13] border border-glassBorder text-slate-300 rounded-full text-sm font-medium group-hover:border-neonPurple/50 group-hover:text-white transition-colors hover:bg-neonPurple/10 hover:shadow-[0_0_10px_rgba(192,132,252,0.3)]">NumPy</span>
+                                <span
+                                    class="px-4 py-2 bg-[#080b13] border border-glassBorder text-slate-300 rounded-full text-sm font-medium group-hover:border-neonPurple/50 group-hover:text-white transition-colors hover:bg-neonPurple/10 hover:shadow-[0_0_10px_rgba(192,132,252,0.3)]">Matplotlib</span>
+                                <span
+                                    class="px-4 py-2 bg-[#080b13] border border-glassBorder text-slate-300 rounded-full text-sm font-medium group-hover:border-neonPurple/50 group-hover:text-white transition-colors hover:bg-neonPurple/10 hover:shadow-[0_0_10px_rgba(192,132,252,0.3)]">Seaborn</span>
+                            </div>
+                        </div>
+
+                        <!-- Tools -->
+                        <div
+                            class="bg-darkCard border border-glassBorder p-8 rounded-3xl glass-effect group hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(52,211,153,0.15)] hover:border-emerald-400 transition-all duration-300 flex flex-col hoverable">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div
+                                    class="w-12 h-12 shrink-0 rounded-full bg-emerald-400/10 flex items-center justify-center text-emerald-400 text-xl border border-emerald-400/30 group-hover:bg-emerald-400 group-hover:text-darkBg transition-colors">
+                                    <i class="fas fa-wrench"></i>
+                                </div>
+                                <h4 class="text-white text-xl font-bold group-hover:text-emerald-400 transition-colors">
+                                    Tools</h4>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <span
+                                    class="px-4 py-2 bg-[#080b13] border border-glassBorder text-slate-300 rounded-full text-sm font-medium group-hover:border-emerald-400/50 group-hover:text-white transition-colors hover:bg-emerald-400/10 hover:shadow-[0_0_10px_rgba(52,211,153,0.3)]">Git</span>
+                                <span
+                                    class="px-4 py-2 bg-[#080b13] border border-glassBorder text-slate-300 rounded-full text-sm font-medium group-hover:border-emerald-400/50 group-hover:text-white transition-colors hover:bg-emerald-400/10 hover:shadow-[0_0_10px_rgba(52,211,153,0.3)]">GitHub</span>
+                                <span
+                                    class="px-4 py-2 bg-[#080b13] border border-glassBorder text-slate-300 rounded-full text-sm font-medium group-hover:border-emerald-400/50 group-hover:text-white transition-colors hover:bg-emerald-400/10 hover:shadow-[0_0_10px_rgba(52,211,153,0.3)]">VS
+                                    Code</span>
+                                <span
+                                    class="px-4 py-2 bg-[#080b13] border border-glassBorder text-slate-300 rounded-full text-sm font-medium group-hover:border-emerald-400/50 group-hover:text-white transition-colors hover:bg-emerald-400/10 hover:shadow-[0_0_10px_rgba(52,211,153,0.3)]">Jupyter
+                                    Notebook</span>
+                                <span
+                                    class="px-4 py-2 bg-[#080b13] border border-glassBorder text-slate-300 rounded-full text-sm font-medium group-hover:border-emerald-400/50 group-hover:text-white transition-colors hover:bg-emerald-400/10 hover:shadow-[0_0_10px_rgba(52,211,153,0.3)]">Ubuntu</span>
+                            </div>
+                        </div>
+
+                        <!-- Databases -->
+                        <div
+                            class="bg-darkCard border border-glassBorder p-8 rounded-3xl glass-effect group hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(251,146,60,0.15)] hover:border-orange-400 transition-all duration-300 flex flex-col hoverable">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div
+                                    class="w-12 h-12 shrink-0 rounded-full bg-orange-400/10 flex items-center justify-center text-orange-400 text-xl border border-orange-400/30 group-hover:bg-orange-400 group-hover:text-darkBg transition-colors">
+                                    <i class="fas fa-database"></i>
+                                </div>
+                                <h4 class="text-white text-xl font-bold group-hover:text-orange-400 transition-colors">
+                                    Databases</h4>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <span
+                                    class="px-4 py-2 bg-[#080b13] border border-glassBorder text-slate-300 rounded-full text-sm font-medium group-hover:border-orange-400/50 group-hover:text-white transition-colors hover:bg-orange-400/10 hover:shadow-[0_0_10px_rgba(251,146,60,0.3)]">MySQL</span>
+                                <span
+                                    class="px-4 py-2 bg-[#080b13] border border-glassBorder text-slate-300 rounded-full text-sm font-medium group-hover:border-orange-400/50 group-hover:text-white transition-colors hover:bg-orange-400/10 hover:shadow-[0_0_10px_rgba(251,146,60,0.3)]">MongoDB</span>
+                            </div>
+                        </div>
+
+                        <!-- Core Concepts -->
+                        <div
+                            class="bg-darkCard border border-glassBorder p-8 rounded-3xl glass-effect group hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(56,189,248,0.15)] hover:border-neonBlue transition-all duration-300 flex flex-col hoverable">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div
+                                    class="w-12 h-12 shrink-0 rounded-full bg-neonBlue/10 flex items-center justify-center text-neonBlue text-xl border border-neonBlue/30 group-hover:bg-neonBlue group-hover:text-darkBg transition-colors">
+                                    <i class="fas fa-lightbulb"></i>
+                                </div>
+                                <h4 class="text-white text-xl font-bold group-hover:text-neonBlue transition-colors">
+                                    Core Concepts</h4>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <span
+                                    class="px-4 py-2 bg-[#080b13] border border-glassBorder text-slate-300 rounded-full text-sm font-medium group-hover:border-neonBlue/50 group-hover:text-white transition-colors hover:bg-neonBlue/10 hover:shadow-[0_0_10px_rgba(56,189,248,0.3)]">Data
+                                    Structures & Algorithms</span>
+                                <span
+                                    class="px-4 py-2 bg-[#080b13] border border-glassBorder text-slate-300 rounded-full text-sm font-medium group-hover:border-neonBlue/50 group-hover:text-white transition-colors hover:bg-neonBlue/10 hover:shadow-[0_0_10px_rgba(56,189,248,0.3)]">Machine
+                                    Learning</span>
+                                <span
+                                    class="px-4 py-2 bg-[#080b13] border border-glassBorder text-slate-300 rounded-full text-sm font-medium group-hover:border-neonBlue/50 group-hover:text-white transition-colors hover:bg-neonBlue/10 hover:shadow-[0_0_10px_rgba(56,189,248,0.3)]">NLP
+                                    (Basics)</span>
+                                <span
+                                    class="px-4 py-2 bg-[#080b13] border border-glassBorder text-slate-300 rounded-full text-sm font-medium group-hover:border-neonBlue/50 group-hover:text-white transition-colors hover:bg-neonBlue/10 hover:shadow-[0_0_10px_rgba(56,189,248,0.3)]">API
+                                    Integration</span>
+                            </div>
+                        </div>
+
+                        <!-- LLM & AI Tools -->
+                        <div
+                            class="bg-darkCard border border-glassBorder p-8 rounded-3xl glass-effect group hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(244,114,182,0.15)] hover:border-pink-400 transition-all duration-300 flex flex-col hoverable">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div
+                                    class="w-12 h-12 shrink-0 rounded-full bg-pink-400/10 flex items-center justify-center text-pink-400 text-xl border border-pink-400/30 group-hover:bg-pink-400 group-hover:text-darkBg transition-colors">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <h4 class="text-white text-xl font-bold group-hover:text-pink-400 transition-colors">LLM
+                                    & AI Tools</h4>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <span
+                                    class="px-4 py-2 bg-[#080b13] border border-glassBorder text-slate-300 rounded-full text-sm font-medium group-hover:border-pink-400/50 group-hover:text-white transition-colors hover:bg-pink-400/10 hover:shadow-[0_0_10px_rgba(244,114,182,0.3)]">LLM
+                                    APIs</span>
+                                <span
+                                    class="px-4 py-2 bg-[#080b13] border border-glassBorder text-slate-300 rounded-full text-sm font-medium group-hover:border-pink-400/50 group-hover:text-white transition-colors hover:bg-pink-400/10 hover:shadow-[0_0_10px_rgba(244,114,182,0.3)]">Pinecone
+                                    (Vector DB)</span>
+                                <span
+                                    class="px-4 py-2 bg-[#080b13] border border-glassBorder text-slate-300 rounded-full text-sm font-medium group-hover:border-pink-400/50 group-hover:text-white transition-colors hover:bg-pink-400/10 hover:shadow-[0_0_10px_rgba(244,114,182,0.3)]">n8n</span>
+                                <span
+                                    class="px-4 py-2 bg-[#080b13] border border-glassBorder text-slate-300 rounded-full text-sm font-medium group-hover:border-pink-400/50 group-hover:text-white transition-colors hover:bg-pink-400/10 hover:shadow-[0_0_10px_rgba(244,114,182,0.3)]">Streamlit</span>
+                            </div>
+                        </div>
+
+                        <!-- FULL STACK DEVELOPMENT (Highlight) -->
+                        <div
+                            class="md:col-span-2 relative p-[1px] rounded-3xl overflow-hidden group hover:-translate-y-2 hover:shadow-[0_15px_40px_rgba(192,132,252,0.25)] transition-all duration-300 hoverable">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-r from-neonBlue via-purple-500 to-neonPurple animate-gradient-x opacity-70 group-hover:opacity-100 transition-opacity duration-300">
+                            </div>
+                            <div
+                                class="relative bg-darkBg rounded-[23px] p-8 h-full flex flex-col md:flex-row gap-8 items-center md:items-start glass-effect">
+                                <div class="flex items-center gap-4 md:w-1/3 shrink-0">
+                                    <div
+                                        class="w-16 h-16 shrink-0 rounded-full bg-gradient-to-br from-neonBlue to-neonPurple flex items-center justify-center text-white text-2xl shadow-[0_0_20px_rgba(192,132,252,0.5)]">
+                                        <i class="fas fa-layer-group"></i>
+                                    </div>
+                                    <h4
+                                        class="text-white text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-neonBlue to-neonPurple">
+                                        Full Stack Development</h4>
+                                </div>
+                                <div class="flex flex-wrap gap-3 md:w-2/3 justify-center md:justify-start">
+                                    <span
+                                        class="px-5 py-2.5 bg-darkCard border border-neonBlue/30 text-white rounded-full font-medium hover:border-neonBlue hover:bg-neonBlue/20 hover:shadow-[0_0_15px_rgba(56,189,248,0.4)] transition-all flex items-center gap-2"><i
+                                            class="fab fa-html5 text-orange-500"></i> HTML</span>
+                                    <span
+                                        class="px-5 py-2.5 bg-darkCard border border-neonPurple/30 text-white rounded-full font-medium hover:border-neonPurple hover:bg-neonPurple/20 hover:shadow-[0_0_15px_rgba(192,132,252,0.4)] transition-all flex items-center gap-2"><i
+                                            class="fab fa-css3-alt text-blue-500"></i> CSS</span>
+                                    <span
+                                        class="px-5 py-2.5 bg-darkCard border border-emerald-400/30 text-white rounded-full font-medium hover:border-emerald-400 hover:bg-emerald-400/20 hover:shadow-[0_0_15px_rgba(52,211,153,0.4)] transition-all flex items-center gap-2"><i
+                                            class="fab fa-js text-yellow-400"></i> JavaScript</span>
+                                    <span
+                                        class="px-5 py-2.5 bg-darkCard border border-cyan-400/30 text-white rounded-full font-medium hover:border-cyan-400 hover:bg-cyan-400/20 hover:shadow-[0_0_15px_rgba(34,211,238,0.4)] transition-all flex items-center gap-2"><i
+                                            class="fab fa-react text-cyan-400"></i> React</span>
+                                    <span
+                                        class="px-5 py-2.5 bg-darkCard border border-green-500/30 text-white rounded-full font-medium hover:border-green-500 hover:bg-green-500/20 hover:shadow-[0_0_15px_rgba(34,197,94,0.4)] transition-all flex items-center gap-2"><i
+                                            class="fab fa-node text-green-500"></i> Node.js</span>
+                                    <span
+                                        class="px-5 py-2.5 bg-darkCard border border-stone-400/30 text-white rounded-full font-medium hover:border-stone-400 hover:bg-stone-400/20 hover:shadow-[0_0_15px_rgba(168,162,158,0.4)] transition-all flex items-center gap-2">Express.js</span>
+                                    <span
+                                        class="px-5 py-2.5 bg-darkCard border border-pink-400/30 text-white rounded-full font-medium hover:border-pink-400 hover:bg-pink-400/20 hover:shadow-[0_0_15px_rgba(244,114,182,0.4)] transition-all flex items-center gap-2"><i
+                                            class="fas fa-server text-pink-400"></i> REST APIs</span>
+                                    <span
+                                        class="px-5 py-2.5 bg-darkCard border border-green-400/30 text-white rounded-full font-medium hover:border-green-400 hover:bg-green-400/20 hover:shadow-[0_0_15px_rgba(74,222,128,0.4)] transition-all flex items-center gap-2"><i
+                                            class="fas fa-leaf text-green-500"></i> MongoDB</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-glassBorder bg-[#080b13] relative z-10 pt-12 pb-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
+            <a href="index.html"
+                class="text-3xl font-bold text-white tracking-widest mb-6 hoverable hover:scale-105 transition-transform page-link">
+                BK<span class="text-neonPurple">.</span>
+            </a>
+            <div class="flex items-center gap-6 mb-8">
+                <a href="https://github.com/Bablukumar2005/" target="_blank" aria-label="GitHub"
+                    class="hoverable w-10 h-10 rounded-full bg-darkCard border border-glassBorder flex justify-center items-center text-slate-400 hover:text-white hover:border-neonBlue hover:shadow-[0_0_15px_rgba(56,189,248,0.4)] transition-all duration-300"><i
+                        class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/bablu-kumar02/" target="_blank" aria-label="LinkedIn"
+                    class="hoverable w-10 h-10 rounded-full bg-darkCard border border-glassBorder flex justify-center items-center text-slate-400 hover:text-white hover:border-neonPurple hover:shadow-[0_0_15px_rgba(192,132,252,0.4)] transition-all duration-300"><i
+                        class="fab fa-linkedin-in"></i></a>
+                <a href="https://leetcode.com/u/BABLUKUMAR1234/" target="_blank" aria-label="LeetCode"
+                    class="hoverable w-10 h-10 rounded-full bg-darkCard border border-glassBorder flex justify-center items-center transition-all duration-300"><img
+                        src="assets/img/leetcode.png" alt="LeetCode" class="w-5 h-5 object-contain"></a>
+                <a href="https://codolio.com/profile/bablukumar/" target="_blank" aria-label="Codolio"
+                    class="hoverable w-10 h-10 rounded-full bg-darkCard border border-glassBorder flex justify-center items-center text-slate-400 hover:text-white hover:border-blue-500 hover:shadow-[0_0_15px_rgba(59,130,246,0.4)] transition-all duration-300"><img
+                        src="assets/img/codolio.png" alt="Codolio" class="w-5 h-5 object-contain"></a>
+            </div>
+            <p class="text-slate-500 text-sm flex items-center gap-2">
+                Designed & Built with <i class="fas fa-heart text-neonPurple animate-pulse text-xs"></i> by Bablu Kumar
+            </p>
+            <p class="text-slate-600 text-xs mt-2">&copy; 2026 All Rights Reserved</p>
+        </div>
+    </footer>
+    <script src="./script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bablu Kumar - My Services">
+    <title>Services | Bablu Kumar Portfolio</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: { colors: { darkBg: '#0b0f19', darkCard: 'rgba(17, 25, 40, 0.75)', neonBlue: '#38bdf8', neonPurple: '#c084fc', glassBorder: 'rgba(255, 255, 255, 0.125)' }, fontFamily: { sans: ['Inter', 'sans-serif'], } } } }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body
+    class="bg-darkBg text-slate-300 font-sans overflow-x-hidden selection:bg-neonPurple selection:text-white antialiased">
+    <!-- Premium Mouse Glow Effect -->
+    <div class="mouse-glow hidden lg:block" id="mouse-glow"></div>
+    <canvas id="particles-bg" class="fixed top-0 left-0 w-full h-full -z-10 opacity-60 pointer-events-none"></canvas>
+
+    <!-- Top Navigation Bar -->
+    <nav class="fixed top-0 w-full z-50 transition-all duration-300 backdrop-blur-md border-b border-glassBorder bg-[#0b0f19]/80"
+        id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0">
+                    <a href="index.html"
+                        class="text-3xl font-bold text-white tracking-widest hoverable group page-link">
+                        BK<span
+                            class="text-neonPurple group-hover:text-neonBlue transition-colors duration-300">.</span>
+                    </a>
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-6 items-center">
+                    <a href="index.html"
+                        class="nav-item text-slate-300 hover:text-white text-sm font-medium hoverable transition-colors relative group py-2">Home<span
+                            class="absolute left-0 bottom-0 w-0 h-[2px] bg-neonBlue transition-all duration-300 group-hover:w-full"></span></a>
+                    <a href="about.html"
+                        class="nav-item text-slate-300 hover:text-white text-sm font-medium hoverable transition-colors relative group py-2">About<span
+                            class="absolute left-0 bottom-0 w-0 h-[2px] bg-neonPurple transition-all duration-300 group-hover:w-full"></span></a>
+                    <a href="resume.html"
+                        class="nav-item text-slate-300 hover:text-white text-sm font-medium hoverable transition-colors relative group py-2">Resume<span
+                            class="absolute left-0 bottom-0 w-0 h-[2px] bg-neonBlue transition-all duration-300 group-hover:w-full"></span></a>
+                    <a href="services.html"
+                        class="nav-item text-slate-300 hover:text-white text-sm font-medium hoverable transition-colors relative group py-2">Services<span
+                            class="absolute left-0 bottom-0 w-0 h-[2px] bg-neonPurple transition-all duration-300 group-hover:w-full"></span></a>
+                    <a href="projects.html"
+                        class="nav-item text-slate-300 hover:text-white text-sm font-medium hoverable transition-colors relative group py-2">Projects<span
+                            class="absolute left-0 bottom-0 w-0 h-[2px] bg-neonBlue transition-all duration-300 group-hover:w-full"></span></a>
+                    <a href="contact.html"
+                        class="nav-item text-slate-300 hover:text-white text-sm font-medium hoverable transition-colors relative group py-2">Contact<span
+                            class="absolute left-0 bottom-0 w-0 h-[2px] bg-neonPurple transition-all duration-300 group-hover:w-full"></span></a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn"
+                        class="text-slate-300 hover:text-white p-2 outline-none focus:outline-none hoverable">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-darkCard border-b border-glassBorder backdrop-blur-xl absolute w-full left-0 origin-top shadow-2xl glass-effect">
+            <div class="px-4 pt-4 pb-6 space-y-3">
+                <a href="index.html"
+                    class="mobile-nav-item block px-3 py-2 text-base font-medium text-slate-300 hover:text-neonBlue rounded-md transition-colors hover:bg-white/5">Home</a>
+                <a href="about.html"
+                    class="mobile-nav-item block px-3 py-2 text-base font-medium text-slate-300 hover:text-neonBlue rounded-md transition-colors hover:bg-white/5">About</a>
+                <a href="resume.html"
+                    class="mobile-nav-item block px-3 py-2 text-base font-medium text-slate-300 hover:text-neonBlue rounded-md transition-colors hover:bg-white/5">Resume</a>
+                <a href="services.html"
+                    class="mobile-nav-item block px-3 py-2 text-base font-medium text-slate-300 hover:text-neonBlue rounded-md transition-colors hover:bg-white/5">Services</a>
+                <a href="projects.html"
+                    class="mobile-nav-item block px-3 py-2 text-base font-medium text-slate-300 hover:text-neonBlue rounded-md transition-colors hover:bg-white/5">Projects</a>
+                <a href="contact.html"
+                    class="mobile-nav-item block px-3 py-2 text-base font-medium text-slate-300 hover:text-neonBlue rounded-md transition-colors hover:bg-white/5">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="page-transition pt-32 pb-20">
+        <section class="min-h-[80vh] flex flex-col justify-center relative z-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                <div class="text-center mb-16 reveal-up">
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">My <span
+                            class="text-neonBlue">Services</span></h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-neonBlue to-neonPurple mx-auto rounded-full"></div>
+                    <p class="mt-6 text-slate-400 max-w-2xl mx-auto text-lg leading-relaxed">What I can do for you.
+                        Blending analytical power with modern technical development.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 reveal-up">
+                    <!-- Data Analysis Service -->
+                    <div
+                        class="bg-darkCard border border-glassBorder p-8 rounded-3xl glass-effect group hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(56,189,248,0.15)] hover:border-neonBlue transition-all duration-300">
+                        <div
+                            class="w-16 h-16 rounded-full bg-neonBlue/10 flex items-center justify-center text-neonBlue text-2xl mb-6 border border-neonBlue/30 group-hover:bg-neonBlue group-hover:text-darkBg transition-colors">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Data Analysis</h3>
+                        <p class="text-slate-400 leading-relaxed mb-6">
+                            Transforming complex, raw datasets into clean, actionable, and visual insights.
+                            Comprehensive EDA to uncover trends and patterns that drive business decisions.
+                        </p>
+                        <ul class="text-slate-300 space-y-3 font-medium">
+                            <li><i class="fas fa-check text-neonBlue mr-3 bg-neonBlue/10 p-1.5 rounded-full"></i>
+                                Exploratory Data Analysis</li>
+                            <li><i class="fas fa-check text-neonBlue mr-3 bg-neonBlue/10 p-1.5 rounded-full"></i> Data
+                                Cleaning & Preprocessing</li>
+                            <li><i class="fas fa-check text-neonBlue mr-3 bg-neonBlue/10 p-1.5 rounded-full"></i>
+                                Statistical Analysis</li>
+                        </ul>
+                    </div>
+
+                    <!-- Machine Learning Service -->
+                    <div
+                        class="bg-darkCard border border-glassBorder p-8 rounded-3xl glass-effect group hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(192,132,252,0.15)] hover:border-neonPurple transition-all duration-300">
+                        <div
+                            class="w-16 h-16 rounded-full bg-neonPurple/10 flex items-center justify-center text-neonPurple text-2xl mb-6 border border-neonPurple/30 group-hover:bg-neonPurple group-hover:text-darkBg transition-colors">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Machine Learning</h3>
+                        <p class="text-slate-400 leading-relaxed mb-6">
+                            Building predictive models using cutting-edge algorithms to forecast outcomes, classify
+                            information, and automate analytical tasks accurately.
+                        </p>
+                        <ul class="text-slate-300 space-y-3 font-medium">
+                            <li><i class="fas fa-check text-neonPurple mr-3 bg-neonPurple/10 p-1.5 rounded-full"></i>
+                                Regression Models</li>
+                            <li><i class="fas fa-check text-neonPurple mr-3 bg-neonPurple/10 p-1.5 rounded-full"></i>
+                                Classification Algorithms</li>
+                            <li><i class="fas fa-check text-neonPurple mr-3 bg-neonPurple/10 p-1.5 rounded-full"></i>
+                                Model Optimization</li>
+                        </ul>
+                    </div>
+
+                    <!-- Web Development Service -->
+                    <div
+                        class="bg-darkCard border border-glassBorder p-8 rounded-3xl glass-effect group hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(56,189,248,0.15)] hover:border-neonBlue transition-all duration-300">
+                        <div
+                            class="w-16 h-16 rounded-full bg-neonBlue/10 flex items-center justify-center text-neonBlue text-2xl mb-6 border border-neonBlue/30 group-hover:bg-neonBlue group-hover:text-darkBg transition-colors">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Web Development</h3>
+                        <p class="text-slate-400 leading-relaxed mb-6">
+                            Designing and coding beautiful, responsive, and performance-driven single-page and
+                            multi-page web applications from scratch using modern frameworks.
+                        </p>
+                        <ul class="text-slate-300 space-y-3 font-medium">
+                            <li><i class="fas fa-check text-neonBlue mr-3 bg-neonBlue/10 p-1.5 rounded-full"></i>
+                                Frontend UI/UX</li>
+                            <li><i class="fas fa-check text-neonBlue mr-3 bg-neonBlue/10 p-1.5 rounded-full"></i>
+                                Interactive Animations</li>
+                            <li><i class="fas fa-check text-neonBlue mr-3 bg-neonBlue/10 p-1.5 rounded-full"></i>
+                                Responsive Layouts</li>
+                        </ul>
+                    </div>
+
+                    <!-- Dashboard Creation Service -->
+                    <div
+                        class="bg-darkCard border border-glassBorder p-8 rounded-3xl glass-effect group hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(192,132,252,0.15)] hover:border-neonPurple transition-all duration-300">
+                        <div
+                            class="w-16 h-16 rounded-full bg-neonPurple/10 flex items-center justify-center text-neonPurple text-2xl mb-6 border border-neonPurple/30 group-hover:bg-neonPurple group-hover:text-darkBg transition-colors">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Dashboard Creation</h3>
+                        <p class="text-slate-400 leading-relaxed mb-6">
+                            Constructing interactive dashboards to visualize critical KPIs. Turning data pipelines into
+                            easily accessible and visually pleasing real-time metrics.
+                        </p>
+                        <ul class="text-slate-300 space-y-3 font-medium">
+                            <li><i class="fas fa-check text-neonPurple mr-3 bg-neonPurple/10 p-1.5 rounded-full"></i>
+                                Streamlit Apps</li>
+                            <li><i class="fas fa-check text-neonPurple mr-3 bg-neonPurple/10 p-1.5 rounded-full"></i>
+                                Data Plotting</li>
+                            <li><i class="fas fa-check text-neonPurple mr-3 bg-neonPurple/10 p-1.5 rounded-full"></i>
+                                Interactive Filters</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-glassBorder bg-[#080b13] relative z-10 pt-12 pb-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
+            <a href="index.html"
+                class="text-3xl font-bold text-white tracking-widest mb-6 hoverable hover:scale-105 transition-transform page-link">
+                BK<span class="text-neonPurple">.</span>
+            </a>
+            <div class="flex items-center gap-6 mb-8">
+                <a href="https://github.com/Bablukumar2005/" target="_blank" aria-label="GitHub"
+                    class="hoverable w-10 h-10 rounded-full bg-darkCard border border-glassBorder flex justify-center items-center text-slate-400 hover:text-white hover:border-neonBlue hover:shadow-[0_0_15px_rgba(56,189,248,0.4)] transition-all duration-300"><i
+                        class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/bablu-kumar02/" target="_blank" aria-label="LinkedIn"
+                    class="hoverable w-10 h-10 rounded-full bg-darkCard border border-glassBorder flex justify-center items-center text-slate-400 hover:text-white hover:border-neonPurple hover:shadow-[0_0_15px_rgba(192,132,252,0.4)] transition-all duration-300"><i
+                        class="fab fa-linkedin-in"></i></a>
+                <a href="https://leetcode.com/u/BABLUKUMAR1234/" target="_blank" aria-label="LeetCode"
+                    class="hoverable w-10 h-10 rounded-full bg-darkCard border border-glassBorder flex justify-center items-center transition-all duration-300"><img
+                        src="assets/img/leetcode.png" alt="LeetCode" class="w-5 h-5 object-contain"></a>
+                <a href="https://codolio.com/profile/bablukumar/" target="_blank" aria-label="Codolio"
+                    class="hoverable w-10 h-10 rounded-full bg-darkCard border border-glassBorder flex justify-center items-center text-slate-400 hover:text-white hover:border-blue-500 hover:shadow-[0_0_15px_rgba(59,130,246,0.4)] transition-all duration-300"><img
+                        src="assets/img/codolio.png" alt="Codolio" class="w-5 h-5 object-contain"></a>
+            </div>
+            <p class="text-slate-500 text-sm flex items-center gap-2">
+                Designed & Built with <i class="fas fa-heart text-neonPurple animate-pulse text-xs"></i> by Bablu Kumar
+            </p>
+            <p class="text-slate-600 text-xs mt-2">&copy; 2026 All Rights Reserved</p>
+        </div>
+    </footer>
+    <script src="./script.js"></script>
+</body>
+
+</html>

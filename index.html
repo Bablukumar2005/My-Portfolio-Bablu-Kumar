@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bablu Kumar - Aspiring Data Analyst & Software Developer Portfolio">
+    <title>Bablu Kumar | Portfolio</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#0b0f19',
+                        darkCard: 'rgba(17, 25, 40, 0.75)',
+                        neonBlue: '#38bdf8',
+                        neonPurple: '#c084fc',
+                        glassBorder: 'rgba(255, 255, 255, 0.125)'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body
+    class="bg-darkBg text-slate-300 font-sans overflow-x-hidden selection:bg-neonPurple selection:text-white antialiased">
+    <!-- Premium Mouse Glow Effect -->
+    <div class="mouse-glow hidden lg:block" id="mouse-glow"></div>
+
+    <!-- Animated Particles Canvas -->
+    <canvas id="particles-bg" class="fixed top-0 left-0 w-full h-full -z-10 opacity-60 pointer-events-none"></canvas>
+
+    <!-- Top Navigation Bar -->
+    <nav class="fixed top-0 w-full z-50 transition-all duration-300 backdrop-blur-md border-b border-glassBorder bg-[#0b0f19]/80"
+        id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <a href="index.html"
+                        class="text-3xl font-bold text-white tracking-widest hoverable group page-link">
+                        BK<span
+                            class="text-neonPurple group-hover:text-neonBlue transition-colors duration-300">.</span>
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-6 items-center">
+                    <a href="index.html"
+                        class="nav-item text-slate-300 hover:text-white text-sm font-medium hoverable transition-colors relative group py-2">Home
+                        <span
+                            class="absolute left-0 bottom-0 w-0 h-[2px] bg-neonBlue transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="about.html"
+                        class="nav-item text-slate-300 hover:text-white text-sm font-medium hoverable transition-colors relative group py-2">About
+                        <span
+                            class="absolute left-0 bottom-0 w-0 h-[2px] bg-neonPurple transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="resume.html"
+                        class="nav-item text-slate-300 hover:text-white text-sm font-medium hoverable transition-colors relative group py-2">Resume
+                        <span
+                            class="absolute left-0 bottom-0 w-0 h-[2px] bg-neonBlue transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="services.html"
+                        class="nav-item text-slate-300 hover:text-white text-sm font-medium hoverable transition-colors relative group py-2">Services
+                        <span
+                            class="absolute left-0 bottom-0 w-0 h-[2px] bg-neonPurple transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="projects.html"
+                        class="nav-item text-slate-300 hover:text-white text-sm font-medium hoverable transition-colors relative group py-2">Projects
+                        <span
+                            class="absolute left-0 bottom-0 w-0 h-[2px] bg-neonBlue transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="contact.html"
+                        class="nav-item text-slate-300 hover:text-white text-sm font-medium hoverable transition-colors relative group py-2">Contact
+                        <span
+                            class="absolute left-0 bottom-0 w-0 h-[2px] bg-neonPurple transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn"
+                        class="text-slate-300 hover:text-white p-2 outline-none focus:outline-none hoverable">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-darkCard border-b border-glassBorder backdrop-blur-xl absolute w-full left-0 origin-top shadow-2xl glass-effect">
+            <div class="px-4 pt-4 pb-6 space-y-3">
+                <a href="index.html"
+                    class="mobile-nav-item block px-3 py-2 text-base font-medium text-slate-300 hover:text-neonBlue rounded-md transition-colors hover:bg-white/5">Home</a>
+                <a href="about.html"
+                    class="mobile-nav-item block px-3 py-2 text-base font-medium text-slate-300 hover:text-neonBlue rounded-md transition-colors hover:bg-white/5">About</a>
+                <a href="resume.html"
+                    class="mobile-nav-item block px-3 py-2 text-base font-medium text-slate-300 hover:text-neonBlue rounded-md transition-colors hover:bg-white/5">Resume</a>
+                <a href="services.html"
+                    class="mobile-nav-item block px-3 py-2 text-base font-medium text-slate-300 hover:text-neonBlue rounded-md transition-colors hover:bg-white/5">Services</a>
+                <a href="projects.html"
+                    class="mobile-nav-item block px-3 py-2 text-base font-medium text-slate-300 hover:text-neonBlue rounded-md transition-colors hover:bg-white/5">Projects</a>
+                <a href="contact.html"
+                    class="mobile-nav-item block px-3 py-2 text-base font-medium text-slate-300 hover:text-neonBlue rounded-md transition-colors hover:bg-white/5">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="page-transition pt-32 pb-20">
+        <!-- Hero Section -->
+        <section id="home" class="min-h-[80vh] flex items-center relative overflow-hidden">
+            <div
+                class="absolute top-1/4 left-1/4 w-96 h-96 bg-neonBlue/20 rounded-full blur-[120px] -z-10 mix-blend-screen pointer-events-none">
+            </div>
+            <div
+                class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-neonPurple/20 rounded-full blur-[120px] -z-10 mix-blend-screen pointer-events-none">
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+                <div class="flex flex-col-reverse md:flex-row items-center justify-between gap-12 lg:gap-20">
+                    <div class="w-full md:w-3/5 text-center md:text-left reveal-left">
+                        <div
+                            class="inline-block px-4 py-1.5 rounded-full border border-glassBorder bg-darkCard text-neonBlue text-sm font-medium mb-6 backdrop-blur-sm tracking-wide shadow-[0_0_15px_rgba(56,189,248,0.15)]">
+                            <i class="fas fa-sparkles mr-2"></i> Welcome to my projects
+                        </div>
+                        <h1
+                            class="text-5xl sm:text-6xl md:text-7xl font-bold text-white mb-4 tracking-tight leading-[1.1]">
+                            Hi, I'm <br class="hidden md:block" />
+                            <span
+                                class="text-transparent bg-clip-text bg-gradient-to-r from-neonBlue via-purple-400 to-neonPurple animate-gradient-x">Bablu
+                                Kumar</span>
+                        </h1>
+                        <h2
+                            class="text-2xl md:text-3xl font-medium text-slate-300 mb-6 h-10 flex items-center justify-center md:justify-start">
+                            <span id="typed-text" class="mr-1"></span><span class="animate-pulse text-neonBlue">|</span>
+                        </h2>
+                        <div
+                            class="relative pl-6 mb-10 border-l-2 border-neonPurple/50 max-w-2xl mx-auto md:mx-0 text-left">
+                            <p class="text-lg text-slate-400 leading-relaxed italic">
+                                "Aspiring Data Scientist with a strong interest in understanding data and creating data-driven solutions. Currently learning machine learning and analysis techniques to solve real-world problems. I practice Data Structures and Algorithms (DSA) to improve my problem-solving skills. I also have experience as a Full-Stack Web Developer, building modern and scalable web applications."
+                            </p>
+                        </div>
+
+                        <div
+                            class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4 sm:gap-6">
+                            <a href="projects.html"
+                                class="w-full sm:w-auto hoverable group relative px-8 py-3.5 bg-darkCard text-white font-medium rounded-full border border-neonBlue overflow-hidden transition-all duration-300 hover:shadow-[0_0_20px_rgba(56,189,248,0.4)] text-center">
+                                <span
+                                    class="absolute inset-0 bg-neonBlue w-0 transition-all duration-300 ease-out group-hover:w-full -z-10"></span>
+                                <span
+                                    class="relative z-10 flex items-center justify-center gap-2 group-hover:text-darkBg">
+                                    View Projects <i
+                                        class="fas fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
+                                </span>
+                            </a>
+                            <a href="contact.html"
+                                class="w-full sm:w-auto hoverable px-8 py-3.5 bg-transparent backdrop-blur-md text-white font-medium rounded-full border border-glassBorder transition-all duration-300 hover:bg-white/5 hover:border-slate-500 text-center">
+                                Contact Me
+                            </a>
+                            <a href="assets/cv/Bablu_Kumar_CV.pdf" download
+                                class="w-full sm:w-auto hoverable px-8 py-3.5 bg-transparent backdrop-blur-md text-white font-medium rounded-full border border-glassBorder transition-all duration-300 hover:bg-white/5 hover:border-slate-500 flex items-center justify-center gap-2">
+                                <i class="fas fa-download"></i> Download CV
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="w-full md:w-2/5 flex justify-center z-10 mt-12 md:mt-0 reveal-right">
+                        <div class="relative group">
+                            <div
+                                class="absolute -inset-4 bg-gradient-to-r from-neonBlue to-neonPurple rounded-full blur-xl opacity-40 group-hover:opacity-80 transition duration-500 animate-pulse-slow">
+                            </div>
+                            <div
+                                class="absolute -inset-4 border-2 border-dashed border-neonBlue rounded-full animate-spin-slow opacity-30 group-hover:opacity-100 transition duration-500">
+                            </div>
+                            <div
+                                class="absolute -inset-8 border border-dashed border-neonPurple rounded-full animate-spin-reverse-slow opacity-20 group-hover:opacity-80 transition duration-500">
+                            </div>
+                            <div
+                                class="relative w-72 h-72 sm:w-80 sm:h-80 md:w-[22rem] md:h-[22rem] rounded-full bg-darkBg overflow-hidden glass-effect z-10 border border-neonBlue/30 shadow-[0_0_40px_rgba(56,189,248,0.25)] group-hover:shadow-[0_0_60px_rgba(192,132,252,0.4)] transition-all duration-700">
+                                <img src="./assets/img/profile.jpg" alt="Bablu Kumar - Data Analyst & Developer"
+                                    loading="lazy" decoding="async" fetchpriority="high"
+                                    class="w-full h-full object-cover object-[center_20%] rounded-full hoverable transform group-hover:scale-110 transition-transform duration-1000 ease-out">
+                                <div
+                                    class="absolute inset-0 rounded-full shadow-[inset_0_0_30px_rgba(0,0,0,0.5)] pointer-events-none">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-glassBorder bg-[#080b13] relative z-10 pt-12 pb-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
+            <a href="index.html"
+                class="text-3xl font-bold text-white tracking-widest mb-6 hoverable hover:scale-105 transition-transform page-link">
+                BK<span class="text-neonPurple">.</span>
+            </a>
+            <div class="flex items-center gap-6 mb-8">
+                <a href="https://github.com/Bablukumar2005/" target="_blank" aria-label="GitHub"
+                    class="hoverable w-10 h-10 rounded-full bg-darkCard border border-glassBorder flex justify-center items-center text-slate-400 hover:text-white hover:border-neonBlue hover:shadow-[0_0_15px_rgba(56,189,248,0.4)] transition-all duration-300"><i
+                        class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/bablu-kumar02/" target="_blank" aria-label="LinkedIn"
+                    class="hoverable w-10 h-10 rounded-full bg-darkCard border border-glassBorder flex justify-center items-center text-slate-400 hover:text-white hover:border-neonPurple hover:shadow-[0_0_15px_rgba(192,132,252,0.4)] transition-all duration-300"><i
+                        class="fab fa-linkedin-in"></i></a>
+                <a href="https://leetcode.com/u/BABLUKUMAR1234/" target="_blank" aria-label="LeetCode"
+                    class="hoverable w-10 h-10 rounded-full bg-darkCard border border-glassBorder flex justify-center items-center transition-all duration-300"><img
+                        src="assets/img/leetcode.png" alt="LeetCode" class="w-5 h-5 object-contain"></a>
+                <a href="https://codolio.com/profile/bablukumar/" target="_blank" aria-label="Codolio"
+                    class="hoverable w-10 h-10 rounded-full bg-darkCard border border-glassBorder flex justify-center items-center text-slate-400 hover:text-white hover:border-blue-500 hover:shadow-[0_0_15px_rgba(59,130,246,0.4)] transition-all duration-300"><img
+                        src="assets/img/codolio.png" alt="Codolio" class="w-5 h-5 object-contain"></a>
+            </div>
+            <p class="text-slate-500 text-sm flex items-center gap-2">
+                Designed & Built with <i class="fas fa-heart text-neonPurple animate-pulse text-xs"></i> by Bablu Kumar
+            </p>
+            <p class="text-slate-600 text-xs mt-2">&copy; 2026 All Rights Reserved</p>
+        </div>
+    </footer>
+    <script src="./script.js"></script>
+</body>
+
+</html>

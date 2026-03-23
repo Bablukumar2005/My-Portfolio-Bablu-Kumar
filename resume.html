@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bablu Kumar - Resume & Education">
+    <title>Resume | Bablu Kumar Portfolio</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: { colors: { darkBg: '#0b0f19', darkCard: 'rgba(17, 25, 40, 0.75)', neonBlue: '#38bdf8', neonPurple: '#c084fc', glassBorder: 'rgba(255, 255, 255, 0.125)' }, fontFamily: { sans: ['Inter', 'sans-serif'], } } } }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body
+    class="bg-darkBg text-slate-300 font-sans overflow-x-hidden selection:bg-neonPurple selection:text-white antialiased">
+    <!-- Premium Mouse Glow Effect -->
+    <div class="mouse-glow hidden lg:block" id="mouse-glow"></div>
+    <canvas id="particles-bg" class="fixed top-0 left-0 w-full h-full -z-10 opacity-60 pointer-events-none"></canvas>
+
+    <!-- Top Navigation Bar -->
+    <nav class="fixed top-0 w-full z-50 transition-all duration-300 backdrop-blur-md border-b border-glassBorder bg-[#0b0f19]/80"
+        id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0">
+                    <a href="index.html"
+                        class="text-3xl font-bold text-white tracking-widest hoverable group page-link">
+                        BK<span
+                            class="text-neonPurple group-hover:text-neonBlue transition-colors duration-300">.</span>
+                    </a>
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-6 items-center">
+                    <a href="index.html"
+                        class="nav-item text-slate-300 hover:text-white text-sm font-medium hoverable transition-colors relative group py-2">Home<span
+                            class="absolute left-0 bottom-0 w-0 h-[2px] bg-neonBlue transition-all duration-300 group-hover:w-full"></span></a>
+                    <a href="about.html"
+                        class="nav-item text-slate-300 hover:text-white text-sm font-medium hoverable transition-colors relative group py-2">About<span
+                            class="absolute left-0 bottom-0 w-0 h-[2px] bg-neonPurple transition-all duration-300 group-hover:w-full"></span></a>
+                    <a href="resume.html"
+                        class="nav-item text-slate-300 hover:text-white text-sm font-medium hoverable transition-colors relative group py-2">Resume<span
+                            class="absolute left-0 bottom-0 w-0 h-[2px] bg-neonBlue transition-all duration-300 group-hover:w-full"></span></a>
+                    <a href="services.html"
+                        class="nav-item text-slate-300 hover:text-white text-sm font-medium hoverable transition-colors relative group py-2">Services<span
+                            class="absolute left-0 bottom-0 w-0 h-[2px] bg-neonPurple transition-all duration-300 group-hover:w-full"></span></a>
+                    <a href="projects.html"
+                        class="nav-item text-slate-300 hover:text-white text-sm font-medium hoverable transition-colors relative group py-2">Projects<span
+                            class="absolute left-0 bottom-0 w-0 h-[2px] bg-neonBlue transition-all duration-300 group-hover:w-full"></span></a>
+                    <a href="contact.html"
+                        class="nav-item text-slate-300 hover:text-white text-sm font-medium hoverable transition-colors relative group py-2">Contact<span
+                            class="absolute left-0 bottom-0 w-0 h-[2px] bg-neonPurple transition-all duration-300 group-hover:w-full"></span></a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn"
+                        class="text-slate-300 hover:text-white p-2 outline-none focus:outline-none hoverable">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-darkCard border-b border-glassBorder backdrop-blur-xl absolute w-full left-0 origin-top shadow-2xl glass-effect">
+            <div class="px-4 pt-4 pb-6 space-y-3">
+                <a href="index.html"
+                    class="mobile-nav-item block px-3 py-2 text-base font-medium text-slate-300 hover:text-neonBlue rounded-md transition-colors hover:bg-white/5">Home</a>
+                <a href="about.html"
+                    class="mobile-nav-item block px-3 py-2 text-base font-medium text-slate-300 hover:text-neonBlue rounded-md transition-colors hover:bg-white/5">About</a>
+                <a href="resume.html"
+                    class="mobile-nav-item block px-3 py-2 text-base font-medium text-slate-300 hover:text-neonBlue rounded-md transition-colors hover:bg-white/5">Resume</a>
+                <a href="services.html"
+                    class="mobile-nav-item block px-3 py-2 text-base font-medium text-slate-300 hover:text-neonBlue rounded-md transition-colors hover:bg-white/5">Services</a>
+                <a href="projects.html"
+                    class="mobile-nav-item block px-3 py-2 text-base font-medium text-slate-300 hover:text-neonBlue rounded-md transition-colors hover:bg-white/5">Projects</a>
+                <a href="contact.html"
+                    class="mobile-nav-item block px-3 py-2 text-base font-medium text-slate-300 hover:text-neonBlue rounded-md transition-colors hover:bg-white/5">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="page-transition pt-32 pb-20">
+        <section class="min-h-[80vh] relative z-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                <div class="text-center mb-16 reveal-up">
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">My <span
+                            class="text-neonPurple">Resume</span></h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-neonBlue to-neonPurple mx-auto rounded-full mb-6"></div>
+
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <!-- Education -->
+                    <div class="reveal-left">
+                        <h3 class="text-2xl font-bold text-white mb-8 flex items-center gap-3">
+                            <i class="fas fa-graduation-cap text-neonBlue"></i> Education
+                        </h3>
+                        <div
+                            class="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-neonBlue before:via-neonPurple before:to-transparent">
+                            <!-- Timeline Item 1 -->
+                            <div
+                                class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                                <div
+                                    class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-darkBg bg-neonBlue shadow-[0_0_15px_rgba(56,189,248,0.5)] shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 absolute left-0 md:left-1/2 transform -translate-x-1/2">
+                                </div>
+                                <div
+                                    class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] ml-14 md:ml-0 p-6 rounded-2xl bg-darkCard border border-glassBorder shadow-[0_0_20px_rgba(0,0,0,0.5)] glass-effect hover:border-neonBlue transition-colors group-hover:-translate-y-1 transform duration-300">
+                                    <div
+                                        class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-2 gap-2">
+                                        <h4 class="font-bold text-white text-lg">Bachelor of Technology (CSE)</h4>
+                                        <span
+                                            class="px-3 py-1 bg-neonBlue/20 text-neonBlue text-xs font-semibold rounded-full border border-neonBlue/30 shadow-[0_0_10px_rgba(56,189,248,0.2)]">2023
+                                            - Present</span>
+                                    </div>
+                                    <h5 class="text-neonPurple font-medium mb-3">Lovely Professional University</h5>
+                                    <p class="text-slate-400 text-sm leading-relaxed"><span
+                                            class="text-white font-medium">CGPA: 8.15</span></p>
+                                </div>
+                            </div>
+                            <!-- Timeline Item 2 -->
+                            <div
+                                class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                                <div
+                                    class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-darkBg bg-slate-700 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 absolute left-0 md:left-1/2 transform -translate-x-1/2 group-hover:bg-neonPurple group-hover:shadow-[0_0_15px_rgba(192,132,252,0.5)] transition-all">
+                                </div>
+                                <div
+                                    class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] ml-14 md:ml-0 p-6 rounded-2xl bg-darkCard border border-glassBorder shadow-[0_0_20px_rgba(0,0,0,0.5)] glass-effect hover:border-neonPurple transition-colors group-hover:-translate-y-1 transform duration-300">
+                                    <div
+                                        class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-2 gap-2">
+                                        <h4 class="font-bold text-white text-lg">Intermediate</h4>
+                                        <span
+                                            class="px-3 py-1 bg-slate-700 text-slate-300 text-xs font-semibold rounded-full border border-slate-600">2020
+                                            - 2022</span>
+                                    </div>
+                                    <h5 class="text-slate-300 font-medium mb-3">Inter Science College</h5>
+                                    <p class="text-slate-400 text-sm leading-relaxed"><span
+                                            class="text-white font-medium">Percentage: 95.2%</span></p>
+                                </div>
+                            </div>
+                            <!-- Timeline Item 3 -->
+                            <div
+                                class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                                <div
+                                    class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-darkBg bg-slate-700 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 absolute left-0 md:left-1/2 transform -translate-x-1/2 group-hover:bg-neonBlue group-hover:shadow-[0_0_15px_rgba(56,189,248,0.5)] transition-all">
+                                </div>
+                                <div
+                                    class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] ml-14 md:ml-0 p-6 rounded-2xl bg-darkCard border border-glassBorder shadow-[0_0_20px_rgba(0,0,0,0.5)] glass-effect hover:border-neonBlue transition-colors group-hover:-translate-y-1 transform duration-300">
+                                    <div
+                                        class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-2 gap-2">
+                                        <h4 class="font-bold text-white text-lg">Matriculation</h4>
+                                        <span
+                                            class="px-3 py-1 bg-slate-700 text-slate-300 text-xs font-semibold rounded-full border border-slate-600">2019
+                                            - 2020</span>
+                                    </div>
+                                    <h5 class="text-slate-300 font-medium mb-3">National Public School</h5>
+                                    <p class="text-slate-400 text-sm leading-relaxed"><span
+                                            class="text-white font-medium">Percentage: 80.6%</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Learning Journey -->
+                    <div class="reveal-right">
+                        <h3 class="text-2xl font-bold text-white mb-8 flex items-center gap-3">
+                            <i class="fas fa-briefcase text-neonPurple"></i> Learning Journey
+                        </h3>
+                        <div
+                            class="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-neonPurple before:via-neonBlue before:to-transparent">
+                            <!-- Timeline Item 1 -->
+                            <div
+                                class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                                <div
+                                    class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-darkBg bg-neonPurple shadow-[0_0_15px_rgba(192,132,252,0.5)] shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 absolute left-0 md:left-1/2 transform -translate-x-1/2">
+                                </div>
+                                <div
+                                    class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] ml-14 md:ml-0 p-6 rounded-2xl bg-darkCard border border-glassBorder shadow-[0_0_20px_rgba(0,0,0,0.5)] glass-effect hover:border-neonPurple transition-colors group-hover:-translate-y-1 transform duration-300">
+                                    <div
+                                        class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-2 gap-2">
+                                        <h4 class="font-bold text-white text-lg">Machine Learning</h4>
+                                        <span
+                                            class="px-3 py-1 bg-neonPurple/20 text-neonPurple text-xs font-semibold rounded-full border border-neonPurple/30 shadow-[0_0_10px_rgba(192,132,252,0.2)]">2025</span>
+                                    </div>
+                                    <p class="text-slate-400 text-sm leading-relaxed mt-3">Specialized in EDA,
+                                        regression modeling, classification techniques, and implementing algorithms on
+                                        real-world datasets.</p>
+                                </div>
+                            </div>
+                            <!-- Timeline Item 2 -->
+                            <div
+                                class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                                <div
+                                    class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-darkBg bg-slate-700 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 absolute left-0 md:left-1/2 transform -translate-x-1/2 group-hover:bg-neonBlue group-hover:shadow-[0_0_15px_rgba(56,189,248,0.5)] transition-all">
+                                </div>
+                                <div
+                                    class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] ml-14 md:ml-0 p-6 rounded-2xl bg-darkCard border border-glassBorder shadow-[0_0_20px_rgba(0,0,0,0.5)] glass-effect hover:border-neonBlue transition-colors group-hover:-translate-y-1 transform duration-300">
+                                    <div
+                                        class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-2 gap-2">
+                                        <h4 class="font-bold text-white text-lg">Frontend Development</h4>
+                                        <span
+                                            class="px-3 py-1 bg-slate-700 text-slate-300 text-xs font-semibold rounded-full border border-slate-600">2024
+                                            - 2026</span>
+                                    </div>
+                                    <p class="text-slate-400 text-sm leading-relaxed mt-3">Mastered modern frontend
+                                        technologies including HTML, CSS, JavaScript, React, and Tailwind CSS to build
+                                        dynamic and responsive user interfaces.</p>
+                                </div>
+                            </div>
+                            <!-- Timeline Item 3 -->
+                            <div
+                                class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                                <div
+                                    class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-darkBg bg-slate-700 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 absolute left-0 md:left-1/2 transform -translate-x-1/2 group-hover:bg-neonPurple group-hover:shadow-[0_0_15px_rgba(192,132,252,0.5)] transition-all">
+                                </div>
+                                <div
+                                    class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] ml-14 md:ml-0 p-6 rounded-2xl bg-darkCard border border-glassBorder shadow-[0_0_20px_rgba(0,0,0,0.5)] glass-effect hover:border-neonPurple transition-colors group-hover:-translate-y-1 transform duration-300">
+                                    <div
+                                        class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-2 gap-2">
+                                        <h4 class="font-bold text-white text-lg">Backend Development</h4>
+                                        <span
+                                            class="px-3 py-1 bg-slate-700 text-slate-300 text-xs font-semibold rounded-full border border-slate-600">2025
+                                            - 2026</span>
+                                    </div>
+                                    <h5 class="text-slate-300 font-medium mb-3">Self-Taught</h5>
+                                    <ul class="space-y-2 text-slate-400 mt-3 text-sm">
+                                        <li class="flex items-start gap-2"><i
+                                                class="fas fa-play text-neonPurple text-[10px] mt-1 opacity-70 border border-neonPurple/30 rounded-full p-0.5 bg-neonPurple/10"></i>
+                                            Learning Node.js, Express.js, and backend architecture</li>
+                                        <li class="flex items-start gap-2"><i
+                                                class="fas fa-play text-neonPurple text-[10px] mt-1 opacity-70 border border-neonPurple/30 rounded-full p-0.5 bg-neonPurple/10"></i>
+                                            Building REST APIs and handling server-side logic</li>
+                                        <li class="flex items-start gap-2"><i
+                                                class="fas fa-play text-neonPurple text-[10px] mt-1 opacity-70 border border-neonPurple/30 rounded-full p-0.5 bg-neonPurple/10"></i>
+                                            Working with databases like MongoDB and MySQL</li>
+                                        <li class="flex items-start gap-2"><i
+                                                class="fas fa-play text-neonPurple text-[10px] mt-1 opacity-70 border border-neonPurple/30 rounded-full p-0.5 bg-neonPurple/10"></i>
+                                            Implementing authentication and API integration</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience & Projects -->
+                <div class="mt-24 reveal-up">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Experience & <span
+                                class="text-neonBlue">Projects</span></h2>
+                        <div class="w-20 h-1 bg-gradient-to-r from-neonBlue to-neonPurple mx-auto rounded-full"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Internship Card -->
+                        <div
+                            class="bg-darkCard border border-glassBorder p-8 rounded-3xl glass-effect group hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(56,189,248,0.15)] hover:border-neonBlue transition-all duration-300 md:col-span-2 hoverable">
+                            <div
+                                class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-14 h-14 rounded-full bg-neonBlue/10 flex items-center justify-center text-neonBlue text-2xl border border-neonBlue/30 group-hover:bg-neonBlue group-hover:text-darkBg transition-colors shrink-0">
+                                        <i class="fas fa-building"></i>
+                                    </div>
+                                    <div>
+                                        <h3
+                                            class="text-xl font-bold text-white group-hover:text-neonBlue transition-colors">
+                                            Web Development Intern</h3>
+                                        <h4 class="text-slate-400 font-medium">Central Coalfields Limited (CCL)</h4>
+                                    </div>
+                                </div>
+                                <span
+                                    class="px-4 py-1.5 bg-[#080b13] border border-glassBorder text-neonBlue text-sm font-medium rounded-full shrink-0">Internship</span>
+                            </div>
+                            <ul class="space-y-3 text-slate-400">
+                                <li class="flex items-start gap-3"><i
+                                        class="fas fa-play text-neonBlue text-xs mt-1.5 opacity-70 border border-neonBlue/30 rounded-full p-1 bg-neonBlue/10"></i>
+                                    Built an intelligent chatbot specifically designed for organizational data
+                                    retrieval.</li>
+                                <li class="flex items-start gap-3"><i
+                                        class="fas fa-play text-neonBlue text-xs mt-1.5 opacity-70 border border-neonBlue/30 rounded-full p-1 bg-neonBlue/10"></i>
+                                    Implemented a secure and robust authentication system for users.</li>
+                                <li class="flex items-start gap-3"><i
+                                        class="fas fa-play text-neonBlue text-xs mt-1.5 opacity-70 border border-neonBlue/30 rounded-full p-1 bg-neonBlue/10"></i>
+                                    Configured the underlying backend infrastructure using PHP & MySQL databases.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Project 1 Card -->
+                        <div
+                            class="bg-darkCard border border-glassBorder p-8 rounded-3xl glass-effect group hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(192,132,252,0.15)] hover:border-neonPurple transition-all duration-300 flex flex-col hoverable">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div
+                                    class="w-14 h-14 rounded-full bg-neonPurple/10 flex items-center justify-center text-neonPurple text-2xl border border-neonPurple/30 group-hover:bg-neonPurple group-hover:text-darkBg transition-colors shrink-0">
+                                    <i class="fas fa-notes-medical"></i>
+                                </div>
+                                <div>
+                                    <h3
+                                        class="text-xl font-bold text-white group-hover:text-neonPurple transition-colors">
+                                        Medical Insurance Cost Prediction</h3>
+                                    <h4 class="text-slate-400 text-sm">Machine Learning Project</h4>
+                                </div>
+                            </div>
+                            <ul class="space-y-3 text-slate-400 mb-8 flex-grow">
+                                <li class="flex items-start gap-3"><i
+                                        class="fas fa-play text-neonPurple text-xs mt-1.5 opacity-70 border border-neonPurple/30 rounded-full p-1 bg-neonPurple/10"></i>
+                                    Developed models using Linear Regression & Random Forest methodologies.</li>
+                                <li class="flex items-start gap-3"><i
+                                        class="fas fa-play text-neonPurple text-xs mt-1.5 opacity-70 border border-neonPurple/30 rounded-full p-1 bg-neonPurple/10"></i>
+                                    Successfully improved baseline prediction accuracy by 28%.</li>
+                                <li class="flex items-start gap-3"><i
+                                        class="fas fa-play text-neonPurple text-xs mt-1.5 opacity-70 border border-neonPurple/30 rounded-full p-1 bg-neonPurple/10"></i>
+                                    Packaged and deployed the system live using Streamlit interfaces.</li>
+                            </ul>
+                            <div class="flex items-center gap-4 mt-auto">
+                                <a href="#"
+                                    class="px-4 py-2 rounded-full border border-glassBorder text-slate-300 text-sm font-medium hover:bg-neonPurple/10 hover:border-neonPurple hover:text-white transition-all flex items-center gap-2">
+                                    <i class="fab fa-github"></i> GitHub
+                                </a>
+                                <a href="#"
+                                    class="px-4 py-2 rounded-full border border-glassBorder text-slate-300 text-sm font-medium hover:bg-neonPurple/10 hover:border-neonPurple hover:text-white transition-all flex items-center gap-2">
+                                    <i class="fas fa-external-link-alt"></i> Live Demo
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Project 2 Card -->
+                        <div
+                            class="bg-darkCard border border-glassBorder p-8 rounded-3xl glass-effect group hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(56,189,248,0.15)] hover:border-neonBlue transition-all duration-300 flex flex-col hoverable">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div
+                                    class="w-14 h-14 rounded-full bg-neonBlue/10 flex items-center justify-center text-neonBlue text-2xl border border-neonBlue/30 group-hover:bg-neonBlue group-hover:text-darkBg transition-colors shrink-0">
+                                    <i class="fas fa-coins"></i>
+                                </div>
+                                <div>
+                                    <h3
+                                        class="text-xl font-bold text-white group-hover:text-neonBlue transition-colors">
+                                        Crypto Portfolio Manager Chatbot</h3>
+                                    <h4 class="text-slate-400 text-sm">Full Stack API Project</h4>
+                                </div>
+                            </div>
+                            <ul class="space-y-3 text-slate-400 mb-8 flex-grow">
+                                <li class="flex items-start gap-3"><i
+                                        class="fas fa-play text-neonBlue text-xs mt-1.5 opacity-70 border border-neonBlue/30 rounded-full p-1 bg-neonBlue/10"></i>
+                                    Seamlessly integrated CoinGecko & CoinMarketCap live APIs.</li>
+                                <li class="flex items-start gap-3"><i
+                                        class="fas fa-play text-neonBlue text-xs mt-1.5 opacity-70 border border-neonBlue/30 rounded-full p-1 bg-neonBlue/10"></i>
+                                    Enabled real-time price tracking and financial portfolio calculations.</li>
+                                <li class="flex items-start gap-3"><i
+                                        class="fas fa-play text-neonBlue text-xs mt-1.5 opacity-70 border border-neonBlue/30 rounded-full p-1 bg-neonBlue/10"></i>
+                                    Programmed an intelligent conversational interface for querying coin statistics.
+                                </li>
+                            </ul>
+                            <div class="flex items-center gap-4 mt-auto">
+                                <a href="#"
+                                    class="px-4 py-2 rounded-full border border-glassBorder text-slate-300 text-sm font-medium hover:bg-neonBlue/10 hover:border-neonBlue hover:text-white transition-all flex items-center gap-2">
+                                    <i class="fab fa-github"></i> GitHub
+                                </a>
+                                <a href="#"
+                                    class="px-4 py-2 rounded-full border border-glassBorder text-slate-300 text-sm font-medium hover:bg-neonBlue/10 hover:border-neonBlue hover:text-white transition-all flex items-center gap-2">
+                                    <i class="fas fa-external-link-alt"></i> Live Demo
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Achievements Section -->
+                <div class="mt-24 reveal-up">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Honors & <span
+                                class="text-neonPurple">Achievements</span></h2>
+                        <div class="w-20 h-1 bg-gradient-to-r from-neonPurple to-neonBlue mx-auto rounded-full"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Achievement 1 -->
+                        <div
+                            class="bg-darkCard border border-glassBorder p-6 rounded-3xl glass-effect flex flex-col items-center text-center group hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(251,191,36,0.15)] hover:border-amber-400 transition-all duration-300 hoverable">
+                            <div
+                                class="w-16 h-16 rounded-full bg-amber-400/10 flex items-center justify-center text-amber-400 text-3xl mb-4 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <h4 class="text-white text-xl font-bold mb-2">LeetCode</h4>
+                            <p class="text-slate-400 text-sm">Successfully solved over <span
+                                    class="text-amber-400 font-bold">200+</span> complex algorithms and data structure
+                                problems.</p>
+                        </div>
+
+                        <!-- Achievement 2 -->
+                        <div
+                            class="bg-darkCard border border-glassBorder p-6 rounded-3xl glass-effect flex flex-col items-center text-center group hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(52,211,153,0.15)] hover:border-emerald-400 transition-all duration-300 hoverable">
+                            <div
+                                class="w-16 h-16 rounded-full bg-emerald-400/10 flex items-center justify-center text-emerald-400 text-3xl mb-4 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+                            <h4 class="text-white text-xl font-bold mb-2">GeeksforGeeks</h4>
+                            <p class="text-slate-400 text-sm">Successfully solved over <span
+                                    class="text-emerald-400 font-bold">50+</span> coding challenges optimizing logic
+                                flow.</p>
+                        </div>
+
+                        <!-- Achievement 3 -->
+                        <div
+                            class="bg-darkCard border border-glassBorder p-6 rounded-3xl glass-effect flex flex-col items-center text-center group hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(192,132,252,0.15)] hover:border-neonPurple transition-all duration-300 hoverable">
+                            <div
+                                class="w-16 h-16 rounded-full bg-neonPurple/10 flex items-center justify-center text-neonPurple text-3xl mb-4 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <h4 class="text-white text-xl font-bold mb-2">HackWithVertos</h4>
+                            <p class="text-slate-400 text-sm">Awarded Top 5% performing team out of massive attendee
+                                footprint in official Hackathon.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certifications Section -->
+                <div class="mt-24 reveal-up">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">My <span
+                                class="text-neonBlue">Certifications</span></h2>
+                        <div class="w-20 h-1 bg-gradient-to-r from-neonBlue to-neonPurple mx-auto rounded-full"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Certificate 5 -->
+                        <a href="./assets/img/certificates/udemy-data-analyst.png" target="_blank"
+                            class="bg-darkCard border border-glassBorder rounded-3xl glass-effect overflow-hidden group hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(236,72,153,0.15)] hover:border-pink-500 transition-all duration-300 hoverable flex flex-col cursor-pointer">
+                            <div
+                                class="relative w-full h-48 overflow-hidden border-b border-glassBorder bg-[#080b13] flex items-center justify-center">
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-darkBg to-transparent z-10 opacity-60">
+                                </div>
+                                <img src="./assets/img/certificates/udemy-data-analyst.png" alt="Data Analyst Bootcamp"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                                <div
+                                    class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 bg-darkBg/40 backdrop-blur-sm">
+                                    <div
+                                        class="w-12 h-12 rounded-full bg-pink-500/20 text-pink-500 flex items-center justify-center border border-pink-500/50 shadow-[0_0_15px_rgba(236,72,153,0.5)]">
+                                        <i class="fas fa-external-link-alt text-lg"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-6 flex flex-col flex-grow">
+                                <div class="flex items-center justify-between mb-4">
+                                    <span
+                                        class="px-3 py-1 bg-pink-500/10 text-pink-500 text-xs font-semibold rounded-full border border-pink-500/30 shadow-[0_0_10px_rgba(236,72,153,0.1)]">Bootcamp</span>
+                                    <span class="text-slate-500 text-xs font-medium"><i
+                                            class="far fa-calendar-alt mr-1"></i> Jan - Sep 2025</span>
+                                </div>
+                                <h3
+                                    class="text-xl font-bold text-white mb-4 group-hover:text-pink-500 transition-colors leading-snug">
+                                    Complete Data Analyst Bootcamp from Basics to Advanced</h3>
+                                <div class="flex items-center gap-2 mt-auto pt-4 border-t border-glassBorder/50">
+                                    <i class="fas fa-chart-line text-slate-400"></i>
+                                    <span class="text-slate-300 font-medium">Udemy</span>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- Certificate 6 -->
+                        <a href="./assets/img/certificates/nptel-cloud.png" target="_blank"
+                            class="bg-darkCard border border-glassBorder rounded-3xl glass-effect overflow-hidden group hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(139,92,246,0.15)] hover:border-violet-500 transition-all duration-300 hoverable flex flex-col cursor-pointer">
+                            <div
+                                class="relative w-full h-48 overflow-hidden border-b border-glassBorder bg-[#080b13] flex items-center justify-center">
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-darkBg to-transparent z-10 opacity-60">
+                                </div>
+                                <img src="./assets/img/certificates/nptel-cloud.png" alt="Cloud Computing"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                                <div
+                                    class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 bg-darkBg/40 backdrop-blur-sm">
+                                    <div
+                                        class="w-12 h-12 rounded-full bg-violet-500/20 text-violet-500 flex items-center justify-center border border-violet-500/50 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                                        <i class="fas fa-external-link-alt text-lg"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-6 flex flex-col flex-grow">
+                                <div class="flex items-center justify-between mb-4">
+                                    <span
+                                        class="px-3 py-1 bg-violet-500/10 text-violet-500 text-xs font-semibold rounded-full border border-violet-500/30 shadow-[0_0_10px_rgba(139,92,246,0.1)]">Certification</span>
+                                    <span class="text-slate-500 text-xs font-medium"><i
+                                            class="far fa-calendar-alt mr-1"></i> Completed</span>
+                                </div>
+                                <h3
+                                    class="text-xl font-bold text-white mb-4 group-hover:text-violet-500 transition-colors leading-snug">
+                                    Certified in Cloud Computing</h3>
+                                <div class="flex items-center gap-2 mt-auto pt-4 border-t border-glassBorder/50">
+                                    <i class="fas fa-cloud text-slate-400"></i>
+                                    <span class="text-slate-300 font-medium">NPTEL</span>
+                                </div>
+                            </div>
+                        </a>
+                        <!-- Certificate 1 -->
+                        <a href="./assets/img/certificates/chatgpt-udemy.png" target="_blank"
+                            class="bg-darkCard border border-glassBorder rounded-3xl glass-effect overflow-hidden group hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(56,189,248,0.15)] hover:border-neonBlue transition-all duration-300 hoverable flex flex-col cursor-pointer">
+                            <div
+                                class="relative w-full h-48 overflow-hidden border-b border-glassBorder bg-[#080b13] flex items-center justify-center">
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-darkBg to-transparent z-10 opacity-60">
+                                </div>
+                                <img src="./assets/img/certificates/chatgpt-udemy.png" alt="ChatGPT Certificate"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                                <div
+                                    class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 bg-darkBg/40 backdrop-blur-sm">
+                                    <div
+                                        class="w-12 h-12 rounded-full bg-neonBlue/20 text-neonBlue flex items-center justify-center border border-neonBlue/50 shadow-[0_0_15px_rgba(56,189,248,0.5)]">
+                                        <i class="fas fa-external-link-alt text-lg"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-6 flex flex-col flex-grow">
+                                <div class="flex items-center justify-between mb-4">
+                                    <span
+                                        class="px-3 py-1 bg-neonBlue/10 text-neonBlue text-xs font-semibold rounded-full border border-neonBlue/30 shadow-[0_0_10px_rgba(56,189,248,0.1)]">Course
+                                        Certificate</span>
+                                    <span class="text-slate-500 text-xs font-medium"><i
+                                            class="far fa-calendar-alt mr-1"></i> Aug 2025</span>
+                                </div>
+                                <h3
+                                    class="text-xl font-bold text-white mb-4 group-hover:text-neonBlue transition-colors leading-snug">
+                                    ChatGPT Made Easy: AI Essentials for Beginners</h3>
+                                <div class="flex items-center gap-2 mt-auto pt-4 border-t border-glassBorder/50">
+                                    <i class="fas fa-university text-slate-400"></i>
+                                    <span class="text-slate-300 font-medium">Udemy</span>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- Certificate 2 -->
+                        <a href="./assets/img/certificates/coursera-comm.png" target="_blank"
+                            class="bg-darkCard border border-glassBorder rounded-3xl glass-effect overflow-hidden group hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(192,132,252,0.15)] hover:border-neonPurple transition-all duration-300 hoverable flex flex-col cursor-pointer">
+                            <div
+                                class="relative w-full h-48 overflow-hidden border-b border-glassBorder bg-[#080b13] flex items-center justify-center">
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-darkBg to-transparent z-10 opacity-60">
+                                </div>
+                                <img src="./assets/img/certificates/coursera-comm.png" alt="Coursera Certificate"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                                <div
+                                    class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 bg-darkBg/40 backdrop-blur-sm">
+                                    <div
+                                        class="w-12 h-12 rounded-full bg-neonPurple/20 text-neonPurple flex items-center justify-center border border-neonPurple/50 shadow-[0_0_15px_rgba(192,132,252,0.5)]">
+                                        <i class="fas fa-external-link-alt text-lg"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-6 flex flex-col flex-grow">
+                                <div class="flex items-center justify-between mb-4">
+                                    <span
+                                        class="px-3 py-1 bg-neonPurple/10 text-neonPurple text-xs font-semibold rounded-full border border-neonPurple/30 shadow-[0_0_10px_rgba(192,132,252,0.1)]">Specialization</span>
+                                    <span class="text-slate-500 text-xs font-medium"><i
+                                            class="far fa-calendar-alt mr-1"></i> Nov 2024</span>
+                                </div>
+                                <h3
+                                    class="text-xl font-bold text-white mb-4 group-hover:text-neonPurple transition-colors leading-snug">
+                                    Computer Communications Specialization</h3>
+                                <div class="flex items-center gap-2 mt-auto pt-4 border-t border-glassBorder/50">
+                                    <i class="fas fa-award text-slate-400"></i>
+                                    <span class="text-slate-300 font-medium">Coursera</span>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- Certificate 3 -->
+                        <a href="./assets/img/certificates/google-networking.png" target="_blank"
+                            class="bg-darkCard border border-glassBorder rounded-3xl glass-effect overflow-hidden group hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(52,211,153,0.15)] hover:border-emerald-400 transition-all duration-300 hoverable flex flex-col cursor-pointer">
+                            <div
+                                class="relative w-full h-48 overflow-hidden border-b border-glassBorder bg-[#080b13] flex items-center justify-center">
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-darkBg to-transparent z-10 opacity-60">
+                                </div>
+                                <img src="./assets/img/certificates/google-networking.png" alt="Google Certificate"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                                <div
+                                    class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 bg-darkBg/40 backdrop-blur-sm">
+                                    <div
+                                        class="w-12 h-12 rounded-full bg-emerald-400/20 text-emerald-400 flex items-center justify-center border border-emerald-400/50 shadow-[0_0_15px_rgba(52,211,153,0.5)]">
+                                        <i class="fas fa-external-link-alt text-lg"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-6 flex flex-col flex-grow">
+                                <div class="flex items-center justify-between mb-4">
+                                    <span
+                                        class="px-3 py-1 bg-emerald-400/10 text-emerald-400 text-xs font-semibold rounded-full border border-emerald-400/30 shadow-[0_0_10px_rgba(52,211,153,0.1)]">Professional
+                                        Cert</span>
+                                    <span class="text-slate-500 text-xs font-medium"><i
+                                            class="far fa-calendar-alt mr-1"></i> Sep 2024</span>
+                                </div>
+                                <h3
+                                    class="text-xl font-bold text-white mb-4 group-hover:text-emerald-400 transition-colors leading-snug">
+                                    The Bits and Bytes of Computer Networking</h3>
+                                <div class="flex items-center gap-2 mt-auto pt-4 border-t border-glassBorder/50">
+                                    <i class="fab fa-google text-slate-400"></i>
+                                    <span class="text-slate-300 font-medium">Google (Coursera)</span>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- Certificate 4 -->
+                        <a href="./assets/img/certificates/ibm-hardware.png" target="_blank"
+                            class="bg-darkCard border border-glassBorder rounded-3xl glass-effect overflow-hidden group hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(251,191,36,0.15)] hover:border-amber-400 transition-all duration-300 hoverable flex flex-col cursor-pointer">
+                            <div
+                                class="relative w-full h-48 overflow-hidden border-b border-glassBorder bg-[#080b13] flex items-center justify-center">
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-darkBg to-transparent z-10 opacity-60">
+                                </div>
+                                <img src="./assets/img/certificates/ibm-hardware.png" alt="IBM Certificate"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                                <div
+                                    class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 bg-darkBg/40 backdrop-blur-sm">
+                                    <div
+                                        class="w-12 h-12 rounded-full bg-amber-400/20 text-amber-400 flex items-center justify-center border border-amber-400/50 shadow-[0_0_15px_rgba(251,191,36,0.5)]">
+                                        <i class="fas fa-external-link-alt text-lg"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-6 flex flex-col flex-grow">
+                                <div class="flex items-center justify-between mb-4">
+                                    <span
+                                        class="px-3 py-1 bg-amber-400/10 text-amber-400 text-xs font-semibold rounded-full border border-amber-400/30 shadow-[0_0_10px_rgba(251,191,36,0.1)]">Course
+                                        Certificate</span>
+                                    <span class="text-slate-500 text-xs font-medium"><i
+                                            class="far fa-calendar-alt mr-1"></i> Sep 2024</span>
+                                </div>
+                                <h3
+                                    class="text-xl font-bold text-white mb-4 group-hover:text-amber-400 transition-colors leading-snug">
+                                    Introduction to Hardware and Operating Systems</h3>
+                                <div class="flex items-center gap-2 mt-auto pt-4 border-t border-glassBorder/50">
+                                    <i class="fas fa-server text-slate-400"></i>
+                                    <span class="text-slate-300 font-medium">IBM (Coursera)</span>
+                                </div>
+                            </div>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-glassBorder bg-[#080b13] relative z-10 pt-12 pb-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
+            <a href="index.html"
+                class="text-3xl font-bold text-white tracking-widest mb-6 hoverable hover:scale-105 transition-transform page-link">
+                BK<span class="text-neonPurple">.</span>
+            </a>
+            <div class="flex items-center gap-6 mb-8">
+                <a href="https://github.com/Bablukumar2005/" target="_blank" aria-label="GitHub"
+                    class="hoverable w-10 h-10 rounded-full bg-darkCard border border-glassBorder flex justify-center items-center text-slate-400 hover:text-white hover:border-neonBlue hover:shadow-[0_0_15px_rgba(56,189,248,0.4)] transition-all duration-300"><i
+                        class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/bablu-kumar02/" target="_blank" aria-label="LinkedIn"
+                    class="hoverable w-10 h-10 rounded-full bg-darkCard border border-glassBorder flex justify-center items-center text-slate-400 hover:text-white hover:border-neonPurple hover:shadow-[0_0_15px_rgba(192,132,252,0.4)] transition-all duration-300"><i
+                        class="fab fa-linkedin-in"></i></a>
+                <a href="https://leetcode.com/u/BABLUKUMAR1234/" target="_blank" aria-label="LeetCode"
+                    class="hoverable w-10 h-10 rounded-full bg-darkCard border border-glassBorder flex justify-center items-center transition-all duration-300"><img
+                        src="assets/img/leetcode.png" alt="LeetCode" class="w-5 h-5 object-contain"></a>
+                <a href="https://codolio.com/profile/bablukumar/" target="_blank" aria-label="Codolio"
+                    class="hoverable w-10 h-10 rounded-full bg-darkCard border border-glassBorder flex justify-center items-center text-slate-400 hover:text-white hover:border-blue-500 hover:shadow-[0_0_15px_rgba(59,130,246,0.4)] transition-all duration-300"><img
+                        src="assets/img/codolio.png" alt="Codolio" class="w-5 h-5 object-contain"></a>
+            </div>
+            <p class="text-slate-500 text-sm flex items-center gap-2">
+                Designed & Built with <i class="fas fa-heart text-neonPurple animate-pulse text-xs"></i> by Bablu Kumar
+            </p>
+            <p class="text-slate-600 text-xs mt-2">&copy; 2026 All Rights Reserved</p>
+        </div>
+    </footer>
+    <script src="./script.js"></script>
+</body>
+
+</html>
